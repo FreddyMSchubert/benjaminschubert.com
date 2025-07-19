@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 :root {
     --keyboard-width: 50vw;
 
@@ -40,6 +46,8 @@ body {
     background: var(--off-black);
     color: var(--off-white);
     font-family: "Lexend", sans-serif;
+    padding: 0;
+    margin: 0;
 }
 h1 {
     font-family: "Alfa Slab One", sans-serif;
@@ -114,6 +122,51 @@ h1 {
 
 .border-top {
     border-top: 1px solid black;
+}
+
+/* responsive / mobile stuff */
+@media (orientation: portrait) {
+    body {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        background-color: var(--off-white);
+        color: var(--off-black);
+    }
+
+    .sidebar {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        width: 100% !important;
+        max-width: none !important;
+        border-radius: 0 !important;
+        padding: 15px !important;
+        order: 1; /* Sidebar first */
+        background: var(--off-white);
+        color: var(--off-black);
+    }
+
+    .keyboard {
+        display: none !important;
+    }
+
+    .made-by-text {
+        position: static !important;
+        text-align: center !important;
+        margin: 10px 0 20px 0 !important;
+        order: 3;
+        color: var(--off-black) !important;
+    }
+    .made-by-text a {
+        color: var(--off-black) !important;
+    }
+}
+
+@media (max-width: 800px) and (orientation: landscape) {
+    .keyboard {
+        overflow-x: auto;
+    }
 }
 
 .sidebar {

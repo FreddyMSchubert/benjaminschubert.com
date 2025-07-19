@@ -332,24 +332,23 @@ function playLick() {
     }
     setTimeout(() => {
         soundBlock = false;
-    }, lick[lick.length - 1].ms + lick[lick.length - 1].hold);
+    }, lick[lick.length - 1].ms + lick[lick.length - 1].hold - 2000);
 }
 
 window.addEventListener("load", () => {
-    const percent = 50;
-
-    const docEl = document.documentElement;
-    const scrollableHeight = docEl.scrollHeight - window.innerHeight;
-
-    const targetY = (scrollableHeight * percent) / 100;
-
-    window.scrollTo({
-        top: targetY,
-        behavior: "smooth",
-    });
-
     const sidebar = document.querySelector(".sidebar");
     if (sidebar) {
         setTimeout(() => sidebar.classList.add("visible"), 50);
+    }
+
+    if (!window.matchMedia("(orientation: portrait)").matches) {
+        const docEl = document.documentElement;
+        const scrollableHeight = docEl.scrollHeight - window.innerHeight;
+        const targetY = (scrollableHeight * 50) / 100;
+
+        window.scrollTo({
+            top: targetY,
+            behavior: "smooth",
+        });
     }
 });
