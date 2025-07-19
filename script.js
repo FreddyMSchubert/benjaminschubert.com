@@ -1,5 +1,7 @@
 const keyboard = document.querySelector(".keyboard");
 
+let soundBlock = true;
+
 const whiteNoteNames = ["C", "D", "E", "F", "G", "A", "B"];
 const semitoneNames = [
     "C",
@@ -234,7 +236,8 @@ function getBlackNeighbors(offset, octave) {
 let pointerDown = false;
 let currentNote = null;
 
-function pressKey(elem) {
+function pressKey(elem, isLick = false) {
+    if (soundBlock && !isLick) return;
     const note = elem.getAttribute("data-note");
     if (note === currentNote) return;
 
@@ -318,7 +321,7 @@ const lick = [
 function pressButton(offset, octave, hold) {
     const keyEl = document.querySelector(`[data-key="${offset}-${octave}"]`);
     if (keyEl) {
-        pressKey(keyEl);
+        pressKey(keyEl, true);
         setTimeout(() => releaseKey(keyEl), hold);
     }
 }
@@ -327,4 +330,26 @@ function playLick() {
         const { offset, octave, ms, hold } = lick[i];
         setTimeout(() => pressButton(offset, octave, hold), ms);
     }
+    setTimeout(() => {
+        soundBlock = false;
+    }, lick[lick.length - 1].ms + lick[lick.length - 1].hold);
 }
+
+window.addEventListener("load", () => {
+    const percent = 50;
+
+    const docEl = document.documentElement;
+    const scrollableHeight = docEl.scrollHeight - window.innerHeight;
+
+    const targetY = (scrollableHeight * percent) / 100;
+
+    window.scrollTo({
+        top: targetY,
+        behavior: "smooth",
+    });
+
+    const sidebar = document.querySelector(".sidebar");
+    if (sidebar) {
+        setTimeout(() => sidebar.classList.add("visible"), 50);
+    }
+});

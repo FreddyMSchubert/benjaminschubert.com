@@ -11,13 +11,38 @@
             var(--black-key-height-percent-of-white-key-height)
     );
     --black-key-width: calc(var(--white-key-width) / 100 * 58.2978);
+
+    --off-white: #faf9f6;
+    --off-white-darkened: rgba(250, 249, 246, 0.766) 9f6;
+    --off-black: #252525;
+    --off-black-lightened: rgb(71, 71, 71) 525;
+}
+
+@font-face {
+    font-family: "Alfa Slab One";
+    src: url("assets/fonts/AlfaSlabOne-Regular.ttf") format("truetype"),
+        url("assets/fonts/AlfaSlabOne-Regular.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Lexend";
+    src: url("assets/fonts/Lexend-VariableFont_wght.ttf") format("truetype"),
+        url("assets/fonts/Lexend-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 body {
     margin: 0;
-    background: black;
-    color: white;
-    font-family: sans-serif;
+    background: var(--off-black);
+    color: var(--off-white);
+    font-family: "Lexend", sans-serif;
+}
+h1 {
+    font-family: "Alfa Slab One", sans-serif;
 }
 
 .keyboard {
@@ -39,10 +64,10 @@ body {
 }
 
 .white-bg {
-    background: white;
+    background: var(--off-white);
 }
 .black-bg {
-    background: black;
+    background: var(--off-black);
 }
 
 .white-bg.pressed {
@@ -54,7 +79,11 @@ body {
 }
 
 .black-bg.pressed {
-    background: linear-gradient(90deg, rgb(52, 52, 52) 0%, rgb(0, 0, 0) 100%);
+    background: linear-gradient(
+        90deg,
+        var(--off-black-lightened) 0%,
+        var(--off-black) 100%
+    );
 }
 
 .width-white {
@@ -87,14 +116,39 @@ body {
     border-top: 1px solid black;
 }
 
+.sidebar {
+    position: fixed;
+    top: 20px;
+    bottom: 50px;
+    right: 0;
+    width: 45%;
+    max-width: 45vw;
+    background: var(--off-white);
+    color: var(--off-black);
+    padding: 20px;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+    overflow-y: auto;
+    z-index: 1000;
+
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+    will-change: transform, opacity;
+}
+.sidebar.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
 .made-by-text {
     position: fixed;
     bottom: 10px;
     right: 10px;
-    color: white;
+    color: var(--off-white);
 }
 .made-by-text a {
-    color: white;
+    color: var(--off-white);
 }
 .made-by-text p {
     margin: 0;
