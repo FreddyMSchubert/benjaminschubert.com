@@ -222,34 +222,63 @@ function getBlackNeighbors(offset, octave) {
     return neighbors;
 }
 
-const activeNotes = new Set();
-keyboard.addEventListener("pointerdown", (e) => {
-    const target = e.target.closest("[data-key]");
-    if (!target) return;
-    const keyId = target.getAttribute("data-key");
-    if (activeNotes.has(keyId)) return;
-    activeNotes.add(keyId);
+let pointerDown = false;
+let currentNote = null;
+
+function pressKey(elem) {
+    const note = elem.getAttribute("data-note");
+    if (note === currentNote) return;
+
+    if (currentNote) releaseKeyByNote(currentNote);
 
     document
-        .querySelectorAll(`[data-key="${keyId}"]`)
+        .querySelectorAll(`[data-note="${note}"]`)
         .forEach((el) => el.classList.add("pressed"));
-
-    const note = target.getAttribute("data-note");
     sampler.triggerAttack(note);
+    currentNote = note;
+}
+
+function releaseKey(elem) {
+    if (!elem) return;
+    const note = elem.getAttribute("data-note");
+    releaseKeyByNote(note);
+}
+
+function releaseKeyByNote(note) {
+    if (!note) return;
+    document
+        .querySelectorAll(`[data-note="${note}"]`)
+        .forEach((el) => el.classList.remove("pressed"));
+    sampler.triggerRelease(note);
+    if (currentNote === note) currentNote = null;
+}
+
+keyboard.addEventListener("pointerdown", (e) => {
+    const keyEl = e.target.closest("[data-key]");
+    if (!keyEl) return;
+    pointerDown = true;
+    pressKey(keyEl);
+    e.preventDefault();
 });
 
-keyboard.addEventListener("pointerup", (e) => {
-    const target = e.target.closest("[data-key]");
-    if (!target) return;
-    const keyId = target.getAttribute("data-key");
-    if (!activeNotes.has(keyId)) return;
-    activeNotes.delete(keyId);
+document.addEventListener("pointermove", (e) => {
+    if (!pointerDown) return;
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const keyEl = under ? under.closest("[data-key]") : null;
+    if (keyEl) {
+        const hoverNote = keyEl.getAttribute("data-note");
+        if (hoverNote && hoverNote !== currentNote) {
+            pressKey(keyEl);
+        }
+    } else {
+        if (currentNote) releaseKeyByNote(currentNote);
+    }
+});
 
-    document
-        .querySelectorAll(`[data-key="${keyId}"]`)
-        .forEach((el) => el.classList.remove("pressed"));
-    const note = target.getAttribute("data-note");
-    sampler.triggerRelease(note);
+document.addEventListener("pointerup", (e) => {
+    if (!pointerDown) return;
+    pointerDown = false;
+    if (currentNote) releaseKeyByNote(currentNote);
 });
 
 let started = false;
