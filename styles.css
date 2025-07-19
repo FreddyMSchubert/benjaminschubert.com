@@ -96,6 +96,9 @@ body {
 .made-by-text a {
     color: white;
 }
+.made-by-text p {
+    margin: 0;
+}
 .made-by-text a:hover {
     text-decoration: underline;
 }
