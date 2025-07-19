@@ -2,10 +2,15 @@
     --keyboard-width: 50vw;
 
     --white-key-height: calc(var(--keyboard-width));
-    --white-key-width: calc(var(--keyboard-width) / 8);
+    --white-key-width: calc(var(--keyboard-width) / 100 * 15.6666);
 
-    --black-key-height: calc(var(--keyboard-width) / 100 * 65);
-    --black-key-width: calc(var(--white-key-width) / 2);
+    --black-key-height-percent-of-white-key-height: 63.3333;
+
+    --black-key-height: calc(
+        var(--keyboard-width) / 100 *
+            var(--black-key-height-percent-of-white-key-height)
+    );
+    --black-key-width: calc(var(--white-key-width) / 100 * 58.2978);
 }
 
 body {
@@ -40,8 +45,16 @@ body {
     background: black;
 }
 
-.white-bg .pressed {
-    background: #ff0000;
+.white-bg.pressed {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.759) 0vw,
+        rgb(255, 255, 255) 50vw
+    );
+}
+
+.black-bg.pressed {
+    background: linear-gradient(90deg, rgb(35, 35, 35) 0%, rgb(0, 0, 0) 100%);
 }
 
 .width-white {
@@ -72,4 +85,17 @@ body {
 
 .border-top {
     border-top: 1px solid black;
+}
+
+.made-by-text {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    color: white;
+}
+.made-by-text a {
+    color: white;
+}
+.made-by-text a:hover {
+    text-decoration: underline;
 }
