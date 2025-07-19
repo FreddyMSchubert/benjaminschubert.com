@@ -1,0 +1,71 @@
+:root {
+    --keyboard-width: 50vw;
+
+    --white-key-height: calc(var(--keyboard-width));
+    --white-key-width: calc(var(--keyboard-width) / 8);
+
+    --black-key-height: calc(var(--keyboard-width) / 100 * 65);
+    --black-key-width: calc(var(--white-key-width) / 2.5);
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: sans-serif;
+}
+
+.keyboard {
+    display: grid;
+    width: var(--keyboard-width);
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+}
+.grid-full-width {
+    grid-template-columns: repeat(1, 1fr);
+}
+.grid-white-black {
+    grid-template-columns:
+        calc(var(--white-key-height) - (var(--black-key-height)))
+        var(--black-key-height);
+}
+
+.white-bg {
+    background: white;
+}
+.black-bg {
+    background: black;
+}
+
+.width-white {
+    height: calc(var(--white-key-width) - (var(--black-key-width) / 2));
+}
+.width-white-partial {
+    height: calc(var(--black-key-width) / 2);
+}
+.width-white-between-blacks {
+    height: calc(var(--white-key-width) - (var(--black-key-width) * 2));
+}
+.width-white-full {
+    height: calc(var(--white-key-width));
+}
+
+.key-width-secOne {
+    height: calc(var(--white-key-width) - (var(--black-key-width) / 2));
+}
+.key-width-secTwo {
+    height: calc(var(--black-key-width) / 2);
+}
+.key-width-secThree {
+    height: calc(var(--white-key-width) - (var(--black-key-width) * 2));
+}
+.key-width-secFull {
+    height: calc(var(--white-key-width));
+}
+
+.border-top {
+    border-top: 1px solid black;
+}
