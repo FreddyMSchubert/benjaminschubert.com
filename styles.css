@@ -179,8 +179,8 @@ h1 {
     background: var(--off-white);
     color: var(--off-black);
     padding: 20px;
-    border-top-left-radius: 50px;
-    border-bottom-left-radius: 50px;
+    border-top-left-radius: 35px;
+    border-bottom-left-radius: 35px;
     overflow-y: auto;
     z-index: 1000;
 
@@ -192,6 +192,14 @@ h1 {
 .sidebar.visible {
     transform: translateX(0);
     opacity: 1;
+}
+.sidebar img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    outline: var(--off-black) solid 5px;
 }
 
 .made-by-text {
