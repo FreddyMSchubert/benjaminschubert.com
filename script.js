@@ -16,12 +16,21 @@ const semitoneNames = [
     "B",
 ];
 
-const sampler = new Tone.Sampler({
-    urls: {
-        C4: "C4.mp3",
-    },
-    baseUrl: "https://tonejs.github.io/audio/salamander/",
+const reverb = new Tone.Reverb({
+    decay: 2.5,
+    preDelay: 0.1,
 }).toDestination();
+reverb.wet.value = 0.2;
+const sampler = new Tone.Sampler({
+    urls: { C4: "C4.mp3" },
+    baseUrl: "https://tonejs.github.io/audio/salamander/",
+    envelope: {
+        attack: 0.01,
+        decay: 0.3,
+        sustain: 0.6,
+        release: 1.5,
+    },
+}).connect(reverb);
 
 const totalWhiteKeys = 52;
 const keysInOctave = 7;
