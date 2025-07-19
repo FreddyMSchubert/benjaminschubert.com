@@ -99,9 +99,6 @@ function populateNextWhiteNote(
         return;
     }
 
-    // hard to explain. look at a keyboard and you'll see.
-    // there's a pair of two black keys, (between 0, 1, and 2), and a pair of three black keys (between 3, 4, 5, and 6).
-    // these save where around the current input key the adjacent black keys are
     let noteType = noteTypeOverride;
     if (!noteType) {
         if ([0, 3].includes(octaveOffset)) noteType = "L";
@@ -113,20 +110,40 @@ function populateNextWhiteNote(
     const whiteNote = whiteNoteNames[octaveOffset] + octaveNumber;
     const neighbors = getBlackNeighbors(octaveOffset, octaveNumber);
 
+    let black1Key = "";
+    let black1Note = "";
+    if (neighbors.left) {
+        let prevOffset = octaveOffset - 1;
+        let prevOctave = octaveNumber;
+        if (prevOffset < 0) {
+            prevOffset += keysInOctave;
+            prevOctave -= 1;
+        }
+        black1Key = `${prevOffset + 0.5}-${prevOctave}`;
+        black1Note = neighbors.left;
+    } else if (neighbors.right) {
+        black1Key = `${octaveOffset + 0.5}-${octaveNumber}`;
+        black1Note = neighbors.right;
+    }
+
+    let black2Key = "";
+    let black2Note = "";
+    if (neighbors.right && noteType === noteTypes.middleOfBlack) {
+        black2Key = `${octaveOffset + 0.5}-${octaveNumber}`;
+        black2Note = neighbors.right;
+    }
+
     // Build attribute strings
     const attrs = {
         white1: `data-key="${octaveOffset}-${octaveNumber}" data-note="${whiteNote}"`,
         white2: `data-key="${octaveOffset}-${octaveNumber}" data-note="${whiteNote}"`,
         white3: `data-key="${octaveOffset}-${octaveNumber}" data-note="${whiteNote}"`,
-        black1: neighbors.left
-            ? `data-key="${octaveOffset}-${octaveNumber}-L" data-note="${neighbors.left}"`
-            : neighbors.right
-            ? `data-key="${octaveOffset}-${octaveNumber}-R" data-note="${neighbors.right}"`
+        black1: black1Note
+            ? `data-key="${black1Key}" data-note="${black1Note}"`
             : "",
-        black2:
-            neighbors.right && noteType === "M"
-                ? `data-key="${octaveOffset}-${octaveNumber}-R" data-note="${neighbors.right}"`
-                : "",
+        black2: black2Note
+            ? `data-key="${black2Key}" data-note="${black2Note}"`
+            : "",
     };
 
     let html = "";

@@ -54,7 +54,7 @@ body {
 }
 
 .black-bg.pressed {
-    background: linear-gradient(90deg, rgb(35, 35, 35) 0%, rgb(0, 0, 0) 100%);
+    background: linear-gradient(90deg, rgb(52, 52, 52) 0%, rgb(0, 0, 0) 100%);
 }
 
 .width-white {
