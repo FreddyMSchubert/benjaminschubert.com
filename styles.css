@@ -5,7 +5,7 @@
     --white-key-width: calc(var(--keyboard-width) / 8);
 
     --black-key-height: calc(var(--keyboard-width) / 100 * 65);
-    --black-key-width: calc(var(--white-key-width) / 2.5);
+    --black-key-width: calc(var(--white-key-width) / 2);
 }
 
 body {
@@ -54,13 +54,13 @@ body {
 }
 
 .key-width-secOne {
-    height: calc(var(--white-key-width) - (var(--black-key-width) / 2));
+    height: calc(var(--white-key-width) - calc(var(--black-key-width) / 2));
 }
 .key-width-secTwo {
     height: calc(var(--black-key-width) / 2);
 }
 .key-width-secThree {
-    height: calc(var(--white-key-width) - (var(--black-key-width) * 2));
+    height: calc(var(--white-key-width) - var(--black-key-width));
 }
 .key-width-secFull {
     height: calc(var(--white-key-width));
