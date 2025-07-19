@@ -40,6 +40,10 @@ body {
     background: black;
 }
 
+.white-bg .pressed {
+    background: #ff0000;
+}
+
 .width-white {
     height: calc(var(--white-key-width) - (var(--black-key-width) / 2));
 }
