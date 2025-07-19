@@ -297,7 +297,34 @@ document.body.addEventListener(
         if (!started) {
             Tone.start();
             started = true;
+            playLick();
         }
     },
     { once: true }
 );
+
+// startup sequence: the lick
+
+const lick = [
+    { offset: 1, octave: 4, ms: 170, hold: 170 },
+    { offset: 2, octave: 4, ms: 170 * 2, hold: 170 },
+    { offset: 3, octave: 4, ms: 170 * 3, hold: 170 },
+    { offset: 4, octave: 4, ms: 170 * 4, hold: 170 },
+    { offset: 2, octave: 4, ms: 170 * 5, hold: 340 },
+    { offset: 0, octave: 4, ms: 170 * 7, hold: 170 },
+    { offset: 1, octave: 4, ms: 170 * 8, hold: 2000 },
+];
+
+function pressButton(offset, octave, hold) {
+    const keyEl = document.querySelector(`[data-key="${offset}-${octave}"]`);
+    if (keyEl) {
+        pressKey(keyEl);
+        setTimeout(() => releaseKey(keyEl), hold);
+    }
+}
+function playLick() {
+    for (let i = 0; i < lick.length; i++) {
+        const { offset, octave, ms, hold } = lick[i];
+        setTimeout(() => pressButton(offset, octave, hold), ms);
+    }
+}
