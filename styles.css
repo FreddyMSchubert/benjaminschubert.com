@@ -22,6 +22,8 @@
     --off-white-darkened: rgba(250, 249, 246, 0.766) 9f6;
     --off-black: #252525;
     --off-black-lightened: rgb(71, 71, 71) 525;
+
+    --brand-purple: #63326e;
 }
 
 @font-face {
@@ -51,6 +53,10 @@ body {
 }
 h1 {
     font-family: "Alfa Slab One", sans-serif;
+    color: var(--brand-purple);
+}
+a {
+    color: var(--brand-purple);
 }
 
 .keyboard {
@@ -174,7 +180,6 @@ h1 {
     top: 20px;
     bottom: 50px;
     right: 0;
-    width: 45%;
     max-width: 45vw;
     background: var(--off-white);
     color: var(--off-black);
@@ -196,23 +201,24 @@ h1 {
 .sidebar img {
     display: block;
     max-width: 100%;
+    max-height: 60vh;
     height: auto;
-    border-radius: 15px;
     object-fit: cover;
     outline: var(--off-black) solid 5px;
 }
 
+.flex-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .made-by-text {
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
-    color: var(--off-white);
+    color: var(--brand-purple);
+    margin-top: 20px;
 }
 .made-by-text a {
-    color: var(--off-white);
-}
-.made-by-text p {
-    margin: 0;
+    color: var(--brand-purple);
 }
 .made-by-text a:hover {
     text-decoration: underline;
