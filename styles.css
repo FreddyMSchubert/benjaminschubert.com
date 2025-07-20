@@ -21,7 +21,7 @@
     --off-white: #faf9f6;
     --off-white-darkened: rgba(250, 249, 246, 0.766) 9f6;
     --off-black: #252525;
-    --off-black-lightened: rgb(71, 71, 71) 525;
+    --off-black-lightened: #3c3c3c;
 
     --brand-purple: #63326e;
 }
@@ -184,6 +184,10 @@ a {
         margin: 0;
         background-color: var(--off-white);
         color: var(--off-black);
+    }
+
+    .hero-img {
+        border-top-left-radius: 0;
     }
 
     .sidebar {
