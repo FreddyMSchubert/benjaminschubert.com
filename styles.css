@@ -120,18 +120,32 @@ a {
     opacity: 0.6; /* de-emphasize the pipes */
 }
 
+@media (max-width: 1400px) {
+    .sidebar-keywords {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25em;
+    }
+
+    .sidebar-keywords .separator {
+        display: none;
+    }
+}
+
 .contact-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75em;
     margin: 5vh 0;
-    text-align: center;
 }
 
 .contact-button {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 222px;
+    width: 100%;
+    min-height: 5rem;
     padding: 0.75em 1.25em;
-    margin: 0.5em 0;
     border-radius: 0.5em;
     text-decoration: none;
     font-weight: 600;
@@ -146,14 +160,23 @@ a {
 }
 
 .contact-button .icon {
-    width: 3rem;
-    height: 3rem;
-    margin-right: 0.75em;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0.6em;
     fill: currentColor;
 }
 
 .contact-button.instagram {
     background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+}
+
+.contact-button.youtube {
+    background: #ff0000;
+}
+
+.contact-button.linkedin {
+    background: #0a66c2;
 }
 
 .sidebar-quote {
@@ -273,6 +296,10 @@ a {
 
     .keyboard {
         display: none !important;
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
     }
 
     .made-by-text {
