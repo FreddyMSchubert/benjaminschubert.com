@@ -48,11 +48,15 @@ body {
     align-items: center;
 }
 
+.sidebar-content > img,
+.instagram-feed > div {
+    outline: 5px solid var(--off-black);
+}
+
 .sidebar-content > img {
     max-width: 100%;
     max-height: 60vh;
     height: auto;
-    outline: var(--off-black) solid 5px;
 }
 
 .sidebar-content > img + img {

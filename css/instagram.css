@@ -1,29 +1,25 @@
 .instagram-feed:not(:empty) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
     width: 100%;
-    max-width: 680px;
-    container-type: inline-size;
 }
 
-.instagram-feed iframe {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 9 / 16;
-    border: 0;
-    border-radius: 12px;
+.instagram-feed > div {
+    overflow: hidden;
     background: white;
+    align-self: start;
 }
 
-.instagram-feed iframe:first-child {
+.instagram-feed > div:first-child {
     grid-column: 1 / -1;
+    width: 100%;
     max-width: 480px;
     justify-self: center;
 }
 
-@container (width < 664px) {
-    .instagram-feed iframe:not(:first-child) {
-        zoom: 0.5;
-    }
+.instagram-feed iframe {
+    display: block;
+    border: 0;
+    transform-origin: top left;
 }

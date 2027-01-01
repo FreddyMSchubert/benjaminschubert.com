@@ -1,4 +1,45 @@
 const feed = document.querySelector(".instagram-feed");
+const instagramOrigin = "https://www.instagram.com";
+
+const minPlayerWidth = 328;
+
+function sizePlayer(frame, width) {
+    const playerWidth = Math.max(width, minPlayerWidth);
+    const scale = width / playerWidth;
+    // Reserve space for the preview and controls until Instagram reports the height.
+    const height = Number(frame.dataset.height) || Math.ceil(playerWidth * 1.25 + 210);
+    frame.style.width = `${playerWidth}px`;
+    frame.style.height = `${height}px`;
+    frame.style.transform = `scale(${scale})`;
+    frame.parentElement.style.height = `${height * scale}px`;
+}
+
+const resizePlayers = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+        sizePlayer(target.firstElementChild, contentRect.width);
+    }
+});
+
+window.addEventListener("message", (event) => {
+    if (event.origin !== instagramOrigin || typeof event.data !== "string") return;
+    const frame = Array.from(feed.querySelectorAll("iframe")).find(
+        (item) => item.contentWindow === event.source,
+    );
+    if (!frame) return;
+
+    let message;
+    try {
+        message = JSON.parse(event.data);
+    } catch {
+        return;
+    }
+    if (message?.type !== "MEASURE") return;
+    const height = message.details?.height;
+    if (Number.isFinite(height) && height > 0 && height < 3000) {
+        frame.dataset.height = Math.ceil(height);
+        sizePlayer(frame, frame.parentElement.getBoundingClientRect().width);
+    }
+});
 
 try {
     const response = await fetch("instagram.json", { cache: "no-cache" });
@@ -12,8 +53,13 @@ try {
         frame.title = `Instagram video ${index + 1}`;
         frame.loading = "lazy";
         frame.allowFullscreen = true;
-        frame.src = `https://www.instagram.com/reel/${code}/embed/`;
-        feed.append(frame);
+        const embed = feed.childElementCount === 0 ? "embed/captioned" : "embed";
+        frame.src = `${instagramOrigin}/reel/${code}/${embed}/`;
+
+        const card = document.createElement("div");
+        card.append(frame);
+        feed.append(card);
+        resizePlayers.observe(card);
     }
 } catch (error) {
     console.warn("Could not load Instagram videos.", error);
