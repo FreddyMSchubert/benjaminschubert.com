@@ -42,7 +42,10 @@ window.addEventListener("message", (event) => {
 });
 
 try {
-    const response = await fetch("instagram.json", { cache: "no-cache" });
+    const feedUrl = ["benjaminschubert.com", "www.benjaminschubert.com"].includes(location.hostname)
+        ? "https://raw.githubusercontent.com/FreddyMSchubert/benjaminschubert.com/main/instagram.json"
+        : "instagram.json";
+    const response = await fetch(feedUrl, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Instagram feed: HTTP ${response.status}`);
 
     const videos = await response.json();
