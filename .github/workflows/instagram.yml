@@ -4,7 +4,7 @@ on:
     workflow_dispatch:
     push:
         branches: [main]
-        paths: [pinned.json]
+        paths: [pinned.json, .github/update-instagram.mjs]
     schedule:
         - cron: "0 0 * * *"
           timezone: Europe/Berlin
