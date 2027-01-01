@@ -4,14 +4,18 @@
         <meta charset="UTF-8" />
         <title>Benjamin Schubert</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="css/layout.css" />
+        <link rel="stylesheet" href="css/typography.css" />
+        <link rel="stylesheet" href="css/piano.css" />
+        <link rel="stylesheet" href="css/instagram.css" />
+        <script type="module" src="js/instagram.js"></script>
         <link rel="icon" type="image/x-icon" href="assets/pictures/favicon.ico">
     </head>
     <body>
         <div class="keyboard"></div>
 
         <div class="sidebar">
-            <div class="flex-centered" style="flex-direction: column">
+            <div class="sidebar-content">
                 <div class="hero-img">
                     <img
                         src="./assets/pictures/woods_theatre.png"
@@ -46,7 +50,7 @@
                     <span>Arranger</span>
                 </div>
 
-                <p class="sidebar-text" style="margin-top: 35px">
+                <p class="sidebar-text">
                     <em>Benjamin Schubert</em> is a jazz pianist studying at
                     <a href="https://www.gsmd.ac.uk/">Guildhall School of Music and Drama</a>
                     in London.
@@ -87,6 +91,8 @@
                     </a>
                 </div>
 
+                <section class="instagram-feed" aria-label="Latest Instagram videos"></section>
+
                 <blockquote class="sidebar-quote">
                     “He plays with the joyful ease and sparkle of youth,
                     unburdened and full of heart. A golden soul, both in
@@ -102,40 +108,22 @@
                     <li>Public Events</li>
                 </ul>
 
-                <div class="flex-centered">
-                    <img
-                        src="./assets/pictures/fishmongers.jpg"
-                        alt="Benjamin Schubert performing at Fishmongers Recital Hall"
-                    />
-                </div>
-                <div class="flex-centered">
-                    <img
-                        style="margin-top: 25px"
-                        src="./assets/pictures/totw.JPG"
-                        alt="Benjamin Schubert performing at Greshams Pop Concert 2026 with 1000 attendees"
-                    />
-                </div>
-                <div class="flex-centered">
-                    <img
-                        style="margin-top: 25px"
-                        src="./assets/pictures/daves.JPG"
-                        alt="Benjamin Schubert performing at Daves"
-                    />
-                </div>
-                <div class="flex-centered">
-                    <img
-                        style="margin-top: 25px"
-                        src="./assets/pictures/jazz_club_ka.jpg"
-                        alt="Benjamin Schubert performing at Jazz Club Karlsruhe"
-                    />
-                </div>
-                <div class="flex-centered">
-                    <img
-                        style="margin-top: 25px"
-                        src="./assets/pictures/jazz_homies.jpg"
-                        alt="Benjamin Schubert performing with his sextet"
-                    />
-                </div>
+                <img
+                    src="./assets/pictures/fishmongers.jpg"
+                    alt="Benjamin Schubert performing at Fishmongers Recital Hall"
+                />
+                <img
+                    src="./assets/pictures/totw.JPG"
+                    alt="Benjamin Schubert performing at Greshams Pop Concert 2026 with 1000 attendees"
+                />
+                <img
+                    src="./assets/pictures/daves.JPG"
+                    alt="Benjamin Schubert performing at Daves"
+                />
+                <img
+                    src="./assets/pictures/jazz_club_ka.jpg"
+                    alt="Benjamin Schubert performing at Jazz Club Karlsruhe"
+                />
                 <footer class="site-footer">
                     <a href="impressum.html" target="_blank">Imprint</a>
                     <span aria-hidden="true">·</span>
@@ -148,6 +136,6 @@
         </div>
 
         <script src="https://unpkg.com/tone"></script>
-        <script src="script.js"></script>
+        <script src="js/piano.js"></script>
     </body>
 </html>

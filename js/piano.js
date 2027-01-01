@@ -1,6 +1,8 @@
 const keyboard = document.querySelector(".keyboard");
 
-let soundBlock = true;
+const audio = Tone.getContext();
+let soundingNote = null;
+let introCancelled = false;
 
 const whiteNoteNames = ["C", "D", "E", "F", "G", "A", "B"];
 const semitoneNames = [
@@ -26,6 +28,7 @@ reverb.wet.value = 0.2;
 const sampler = new Tone.Sampler({
     urls: { C4: "C4.mp3" },
     baseUrl: "https://tonejs.github.io/audio/salamander/",
+    onload: syncNote,
     envelope: {
         attack: 0.01,
         decay: 0.3,
@@ -236,8 +239,19 @@ function getBlackNeighbors(offset, octave) {
 let pointerDown = false;
 let currentNote = null;
 
-function pressKey(elem, isLick = false) {
-    if (soundBlock && !isLick) return;
+function syncNote() {
+    if (!sampler.loaded || audio.state !== "running") return;
+    if (soundingNote === currentNote) return;
+
+    const now = sampler.immediate();
+    if (soundingNote) sampler.triggerRelease(soundingNote, now);
+    if (currentNote) sampler.triggerAttack(currentNote, now);
+    soundingNote = currentNote;
+}
+
+audio.on("statechange", syncNote);
+
+function pressKey(elem) {
     const note = elem.getAttribute("data-note");
     if (note === currentNote) return;
 
@@ -246,14 +260,8 @@ function pressKey(elem, isLick = false) {
     document
         .querySelectorAll(`[data-note="${note}"]`)
         .forEach((el) => el.classList.add("pressed"));
-    sampler.triggerAttack(note);
     currentNote = note;
-}
-
-function releaseKey(elem) {
-    if (!elem) return;
-    const note = elem.getAttribute("data-note");
-    releaseKeyByNote(note);
+    syncNote();
 }
 
 function releaseKeyByNote(note) {
@@ -261,13 +269,17 @@ function releaseKeyByNote(note) {
     document
         .querySelectorAll(`[data-note="${note}"]`)
         .forEach((el) => el.classList.remove("pressed"));
-    sampler.triggerRelease(note);
-    if (currentNote === note) currentNote = null;
+    if (currentNote === note) {
+        currentNote = null;
+        syncNote();
+    }
 }
 
 keyboard.addEventListener("pointerdown", (e) => {
     const keyEl = e.target.closest("[data-key]");
     if (!keyEl) return;
+    introCancelled = true;
+    if (currentNote) releaseKeyByNote(currentNote);
     pointerDown = true;
     pressKey(keyEl);
     e.preventDefault();
@@ -287,26 +299,32 @@ document.addEventListener("pointermove", (e) => {
     }
 });
 
-document.addEventListener("pointerup", (e) => {
+function endPress() {
     if (!pointerDown) return;
     pointerDown = false;
     if (currentNote) releaseKeyByNote(currentNote);
-});
+}
 
-let started = false;
-document.body.addEventListener(
-    "pointerdown",
-    () => {
-        if (!started) {
-            Tone.start();
-            started = true;
-            playLick();
+document.addEventListener("pointerup", endPress);
+document.addEventListener("pointercancel", endPress);
+
+async function startAudio() {
+    if (audio.state === "running" && introCancelled) return;
+    try {
+        if (audio.state !== "running") await audio.resume();
+        syncNote();
+        if (!introCancelled && !introStarted) {
+            introStarted = true;
+            await Tone.loaded();
+            if (!introCancelled && audio.state === "running") playLick();
         }
-    },
-    { once: true }
-);
+    } catch (error) {
+        console.warn("Could not start piano audio.", error);
+    }
+}
 
-// startup sequence: the lick
+let introStarted = false;
+document.body.addEventListener("pointerdown", startAudio, true);
 
 const lick = [
     { offset: 1, octave: 4, ms: 170, hold: 170 },
@@ -318,29 +336,22 @@ const lick = [
     { offset: 1, octave: 4, ms: 170 * 8, hold: 2000 },
 ];
 
-function pressButton(offset, octave, hold) {
-    const keyEl = document.querySelector(`[data-key="${offset}-${octave}"]`);
-    if (keyEl) {
-        pressKey(keyEl, true);
-        setTimeout(() => releaseKey(keyEl), hold);
-    }
-}
 function playLick() {
-    for (let i = 0; i < lick.length; i++) {
-        const { offset, octave, ms, hold } = lick[i];
-        setTimeout(() => pressButton(offset, octave, hold), ms);
+    for (const { offset, octave, ms, hold } of lick) {
+        setTimeout(() => {
+            if (introCancelled) return;
+            const key = keyboard.querySelector(`[data-key="${offset}-${octave}"]`);
+            if (!key) return;
+
+            pressKey(key);
+            setTimeout(() => {
+                if (!introCancelled) releaseKeyByNote(key.dataset.note);
+            }, hold);
+        }, ms);
     }
-    setTimeout(() => {
-        soundBlock = false;
-    }, lick[lick.length - 1].ms + lick[lick.length - 1].hold - 2000);
 }
 
 window.addEventListener("load", () => {
-    const sidebar = document.querySelector(".sidebar");
-    if (sidebar) {
-        setTimeout(() => sidebar.classList.add("visible"), 50);
-    }
-
     if (!window.matchMedia("(orientation: portrait)").matches) {
         const docEl = document.documentElement;
         const scrollableHeight = docEl.scrollHeight - window.innerHeight;

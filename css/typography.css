@@ -1,0 +1,88 @@
+@font-face {
+    font-family: "Lexend";
+    src: url("../assets/fonts/Lexend-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Alfa Slab One";
+    src: url("../assets/fonts/AlfaSlabOne-Regular.ttf")
+        format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "Lexend", sans-serif;
+    color: var(--off-white);
+}
+
+a {
+    color: var(--brand-purple);
+}
+
+.sidebar {
+    color: var(--off-black);
+}
+
+.hero-text {
+    font-family: "Alfa Slab One", sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    text-align: right;
+}
+
+.sidebar-keywords {
+    text-align: center;
+    font-size: 1.35em;
+    color: var(--brand-purple);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.sidebar-keywords .separator {
+    margin: 0 0.5em;
+    opacity: 0.6;
+}
+
+.contact-button {
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.2;
+    word-break: break-word;
+    color: #fff;
+}
+
+.sidebar-quote {
+    font-style: italic;
+}
+
+.sidebar-text {
+    text-align: center;
+}
+
+.sidebar-list {
+    list-style: disc inside;
+}
+
+.site-footer {
+    font-size: 0.8125rem;
+    color: #686868;
+    text-align: center;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
+@media (orientation: portrait) {
+    body {
+        color: var(--off-black);
+    }
+}

@@ -1,0 +1,80 @@
+.keyboard {
+    --keyboard-width: 50vw;
+    --white-key-width: calc(var(--keyboard-width) * 0.156666);
+    --black-key-height: calc(var(--keyboard-width) * 0.633333);
+    --black-key-width: calc(var(--white-key-width) * 0.582978);
+    --off-black-lightened: #3c3c3c;
+
+    display: grid;
+    width: var(--keyboard-width);
+}
+
+.grid {
+    display: grid;
+}
+
+.grid-full-width {
+    grid-template-columns: 1fr;
+}
+
+.grid-white-black {
+    grid-template-columns:
+        calc(var(--keyboard-width) - var(--black-key-height))
+        var(--black-key-height);
+}
+
+.white-bg {
+    background: var(--off-white);
+}
+
+.black-bg {
+    background: var(--off-black);
+}
+
+.white-bg.pressed {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.759) 0vw,
+        rgb(255, 255, 255) 50vw
+    );
+}
+
+.black-bg.pressed {
+    background: linear-gradient(
+        90deg,
+        var(--off-black-lightened) 0%,
+        var(--off-black) 100%
+    );
+}
+
+.key-width-secOne {
+    height: calc(var(--white-key-width) - var(--black-key-width) / 2);
+}
+
+.key-width-secTwo {
+    height: calc(var(--black-key-width) / 2);
+}
+
+.key-width-secThree {
+    height: calc(var(--white-key-width) - var(--black-key-width));
+}
+
+.key-width-secFull {
+    height: var(--white-key-width);
+}
+
+.border-top {
+    border-top: 1px solid black;
+}
+
+@media (orientation: portrait) {
+    .keyboard {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) and (orientation: landscape) {
+    .keyboard {
+        overflow-x: auto;
+    }
+}
